@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor · RES Lab @ Konkuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ku-green:#1a4a2e;--ku-green-mid:#2d6e45;--ku-green-light:#4a9e68;--ku-white:#fff;--ku-orange:#d4622a;--cream:#f7f6f2;--gray:#6b7280;--border:rgba(26,74,46,0.13);}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans','Noto Sans KR',sans-serif;background:var(--cream);color:var(--ku-green);font-weight:300;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:60px;background:rgba(26,74,46,0.97);backdrop-filter:blur(12px);}
+    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:9px;}
+    .nav-badge{background:#fff;color:var(--ku-green);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-item{position:relative;}
+    .nav-item>a{display:block;padding:0 15px;height:60px;line-height:60px;text-decoration:none;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s;}
+    .nav-item>a:hover,.nav-item>a.active{color:#fff;}
+    .has-dd>a::after{content:' ▾';font-size:.58rem;opacity:.6;}
+    .dropdown{position:absolute;top:60px;left:0;background:rgba(20,58,36,0.98);min-width:180px;border-top:2px solid var(--ku-green-light);opacity:0;pointer-events:none;transform:translateY(-5px);transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+    .nav-item:hover .dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+    .dropdown a{display:flex;align-items:center;gap:9px;padding:12px 18px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s,color .15s;}
+    .dropdown a:last-child{border-bottom:none;}
+    .dropdown a:hover,.dropdown a.dd-active{background:rgba(255,255,255,.07);color:#fff;}
+
+    .page-header{padding:110px 64px 56px;background:var(--ku-green);position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;}
+    .ph-eyebrow{position:relative;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ku-green-light);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .ph-eyebrow::before{content:'';width:22px;height:2px;background:var(--ku-green-light);border-radius:2px;}
+    .page-header h1{position:relative;font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:400;color:#fff;line-height:1.15;}
+    .page-header h1 em{font-style:italic;color:rgba(255,255,255,.55);}
+
+    .section{padding:68px 64px;}
+    .section.alt{background:#fff;}
+    .sec-header{display:flex;align-items:center;gap:18px;margin-bottom:40px;}
+    .sec-header h2{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;white-space:nowrap;}
+    .sec-header h2 span{font-family:'Noto Sans KR',sans-serif;font-size:.86rem;color:var(--gray);margin-left:8px;}
+    .sec-header::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* PROFESSOR CARD */
+    .prof-card{display:grid;grid-template-columns:240px 1fr;gap:60px;align-items:start;}
+    .prof-avatar{width:240px;height:280px;background:linear-gradient(155deg,var(--ku-green) 0%,var(--ku-green-mid) 100%);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:5rem;color:rgba(255,255,255,.22);flex-shrink:0;}
+    .prof-name{font-family:'DM Serif Display',serif;font-size:2.1rem;font-weight:400;margin-bottom:2px;}
+    .prof-name-kr{font-family:'Noto Sans KR',sans-serif;font-size:1rem;color:var(--gray);margin-bottom:6px;}
+    .prof-title{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ku-green-mid);margin-bottom:24px;}
+    .prof-bio{font-size:.91rem;line-height:1.9;color:var(--gray);max-width:560px;margin-bottom:30px;}
+    .drow{display:flex;gap:18px;font-size:.86rem;margin-bottom:11px;align-items:flex-start;}
+    .dlabel{width:72px;flex-shrink:0;font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;}
+    .dvalue{color:var(--ku-green);}
+
+    /* TAGS */
+    .interest-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+    .tag{padding:6px 14px;border:1px solid var(--border);border-radius:2px;font-size:.78rem;color:var(--ku-green);background:#fff;transition:background .2s,color .2s;}
+    .tag:hover{background:var(--ku-green);color:#fff;}
+
+    /* TIMELINE */
+    .timeline{display:flex;flex-direction:column;}
+    .titem{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid rgba(26,74,46,.08);}
+    .titem:first-child{border-top:1px solid rgba(26,74,46,.08);}
+    .tyear{font-family:'DM Serif Display',serif;font-size:.93rem;color:var(--ku-green-mid);padding-top:3px;}
+    .tcontent h4{font-size:.91rem;font-weight:500;margin-bottom:3px;color:var(--ku-green);}
+    .tcontent p{font-size:.81rem;color:var(--gray);}
+
+    footer{background:var(--ku-green);color:rgba(255,255,255,.45);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;font-size:.73rem;letter-spacing:.04em;}
+    footer a{color:rgba(255,255,255,.7);text-decoration:none;}footer a:hover{color:#fff;}
+
+    @media(max-width:900px){
+      nav{padding:0 20px;}.nav-links{display:none;}
+      .page-header{padding:100px 24px 44px;}
+      .section{padding:48px 24px;}
+      .prof-card{grid-template-columns:1fr;gap:28px;}
+      .prof-avatar{width:130px;height:150px;font-size:3rem;}
+      footer{flex-direction:column;gap:8px;text-align:center;padding:20px;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">RES Lab <span class="nav-badge">Konkuk</span></a>
+  <ul class="nav-links">
+    <li class="nav-item has-dd">
+      <a href="#" class="active">Members</a>
+      <div class="dropdown">
+        <a href="professor.html" class="dd-active">👤 Professor</a>
+        <a href="members.html">🎓 Students &amp; Alumni</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="research.html">Research</a></li>
+    <li class="nav-item"><a href="gallery.html">Gallery</a></li>
+    <li class="nav-item"><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="ph-eyebrow">Members · Professor</p>
+  <h1>Principal <em>Investigator</em></h1>
+</div>
+
+<!-- MAIN PROFILE -->
+<section class="section alt">
+  <div class="prof-card">
+    <div class="prof-avatar">박</div>
+    <div>
+      <div class="prof-title">Assistant Professor · 조교수</div>
+      <div class="prof-name">Dongha Park</div>
+      <div class="prof-name-kr">박동하</div>
+      <p class="prof-bio">
+        Prof. Dongha Park studies real estate market behavior, housing economics, and urban policy. His research examines how public housing developments affect surrounding neighborhoods and how behavioral and psychological factors shape housing market decision-making. His work spans both Korean and international contexts, including studies on racial disparities in mortgage markets. He joined Konkuk University as Assistant Professor in March 2025, following his role as a researcher at the Gyeonggi Research Institute.
+      </p>
+      <div>
+        <div class="drow"><span class="dlabel">Position</span><span class="dvalue">조교수, 건국대학교 부동산학과 (2025.3–현재)</span></div>
+        <div class="drow"><span class="dlabel">Office</span><span class="dvalue">해봉부동산학관 705호</span></div>
+        <div class="drow"><span class="dlabel">Tel</span><span class="dvalue">02-450-3587</span></div>
+        <div class="drow"><span class="dlabel">Email</span><span class="dvalue">donghapark@konkuk.ac.kr</span></div>
+      </div>
+      <div class="interest-tags">
+        <span class="tag">부동산시장 참여행태</span>
+        <span class="tag">Housing Policy</span>
+        <span class="tag">부동산 심리·행동경제</span>
+        <span class="tag">Urban Planning</span>
+        <span class="tag">부동산계량분석</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section">
+  <div class="sec-header"><h2>Education <span>학력</span></h2></div>
+  <div class="timeline">
+    <div class="titem"><span class="tyear">2020</span><div class="tcontent"><h4>Ph.D. in Urban Planning · 도시계획학 박사</h4><p>Seoul National University (서울대학교)</p></div></div>
+    <div class="titem"><span class="tyear">2011</span><div class="tcontent"><h4>M.S. in Urban Planning · 도시계획학 석사</h4><p>Seoul National University (서울대학교)</p></div></div>
+    <div class="titem"><span class="tyear">2008</span><div class="tcontent"><h4>B.S. in Earth &amp; Environmental Systems Engineering · 지구환경시스템공학 학사</h4><p>Seoul National University (서울대학교)</p></div></div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section class="section alt">
+  <div class="sec-header"><h2>Career <span>경력</span></h2></div>
+  <div class="timeline">
+    <div class="titem"><span class="tyear">2025.3–</span><div class="tcontent"><h4>Assistant Professor · 조교수</h4><p>Department of Real Estate Studies, Konkuk University</p></div></div>
+    <div class="titem"><span class="tyear">2021–2025</span><div class="tcontent"><h4>Research Fellow · 연구위원</h4><p>Gyeonggi Research Institute (경기연구원)</p></div></div>
+    <div class="titem"><span class="tyear">2020–2021</span><div class="tcontent"><h4>Affiliated Researcher · 겸임연구원</h4><p>Environmental Planning Institute, Seoul National University</p></div></div>
+    <div class="titem"><span class="tyear">2011–2013</span><div class="tcontent"><h4>Research Associate · 위촉연구원</h4><p>Applied Science Research Institute, KAIST</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Real Estate Science Laboratory · Konkuk University</span>
+  <span><a href="mailto:donghapark@konkuk.ac.kr">donghapark@konkuk.ac.kr</a></span>
+</footer>
+</body>
+</html>

@@ -15,10 +15,16 @@
     .nav-logo{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:9px;}
     .nav-badge{background:#fff;color:var(--ku-green);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;}
     .nav-links{display:flex;list-style:none;}
-    .nav-links li a{display:block;padding:0 15px;height:60px;line-height:60px;text-decoration:none;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s;}
-    .nav-links li a:hover,.nav-links li a.active{color:#fff;}
+    .nav-item{position:relative;}
+    .nav-item>a{display:block;padding:0 15px;height:60px;line-height:60px;text-decoration:none;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s;}
+    .nav-item>a:hover,.nav-item>a.active{color:#fff;}
+    .has-dd>a::after{content:' ▾';font-size:.58rem;opacity:.6;}
+    .dropdown{position:absolute;top:60px;left:0;background:rgba(20,58,36,0.98);min-width:180px;border-top:2px solid var(--ku-green-light);opacity:0;pointer-events:none;transform:translateY(-5px);transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+    .nav-item:hover .dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+    .dropdown a{display:flex;align-items:center;gap:9px;padding:12px 18px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s,color .15s;}
+    .dropdown a:last-child{border-bottom:none;}
+    .dropdown a:hover,.dropdown a.dd-active{background:rgba(255,255,255,.07);color:#fff;}
 
-    /* PAGE HEADER */
     .page-header{padding:110px 64px 56px;background:var(--ku-green);position:relative;overflow:hidden;}
     .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;}
     .ph-eyebrow{position:relative;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ku-green-light);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
@@ -26,7 +32,6 @@
     .page-header h1{position:relative;font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:400;color:#fff;line-height:1.15;}
     .page-header h1 em{font-style:italic;color:rgba(255,255,255,.55);}
 
-    /* SECTION */
     .section{padding:68px 64px;}
     .section.alt{background:#fff;}
     .sec-header{display:flex;align-items:center;gap:18px;margin-bottom:40px;}
@@ -34,57 +39,41 @@
     .sec-header h2 span{font-family:'Noto Sans KR',sans-serif;font-size:.86rem;color:var(--gray);margin-left:8px;}
     .sec-header::after{content:'';flex:1;height:1px;background:var(--border);}
 
-    /* FACULTY */
-    .faculty-card{display:grid;grid-template-columns:200px 1fr;gap:52px;align-items:start;}
-    .faculty-avatar{width:200px;height:240px;background:linear-gradient(155deg,var(--ku-green) 0%,var(--ku-green-mid) 100%);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:4rem;color:rgba(255,255,255,.22);flex-shrink:0;}
-    .faculty-name{font-family:'DM Serif Display',serif;font-size:1.9rem;font-weight:400;margin-bottom:2px;}
-    .faculty-name-kr{font-family:'Noto Sans KR',sans-serif;font-size:.95rem;color:var(--gray);margin-bottom:6px;}
-    .faculty-title{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ku-green-mid);margin-bottom:22px;}
-    .faculty-bio{font-size:.91rem;line-height:1.88;color:var(--gray);max-width:540px;margin-bottom:28px;}
-    .drow{display:flex;gap:18px;font-size:.86rem;margin-bottom:11px;}
-    .dlabel{width:68px;flex-shrink:0;font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;}
-    .dvalue{color:var(--ku-green);}
-    .interest-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
-    .tag{padding:6px 14px;border:1px solid var(--border);border-radius:2px;font-size:.78rem;color:var(--ku-green);background:#fff;transition:background .2s,color .2s;cursor:default;}
-    .tag:hover{background:var(--ku-green);color:#fff;}
-
     /* STUDENT GRID */
     .student-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-    .student-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:28px 22px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden;}
+    .student-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:30px 24px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden;}
     .student-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ku-green);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
     .student-card:hover{transform:translateY(-3px);border-color:var(--ku-green-light);}
     .student-card:hover::before{transform:scaleX(1);}
-    .s-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--ku-green),var(--ku-green-mid));display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-size:1rem;font-weight:500;color:rgba(255,255,255,.55);margin-bottom:14px;}
-    .s-name{font-family:'DM Serif Display',serif;font-size:1rem;font-weight:400;margin-bottom:2px;}
-    .s-name-kr{font-family:'Noto Sans KR',sans-serif;font-size:.82rem;color:var(--gray);margin-bottom:10px;}
-    .s-badge{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:12px;}
+    .s-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--ku-green),var(--ku-green-mid));display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-size:1.1rem;font-weight:500;color:rgba(255,255,255,.6);margin-bottom:15px;}
+    .s-name{font-family:'DM Serif Display',serif;font-size:1rem;font-weight:400;margin-bottom:1px;}
+    .s-name-kr{font-family:'Noto Sans KR',sans-serif;font-size:.83rem;color:var(--gray);margin-bottom:10px;}
+    .s-badge{display:inline-block;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:12px;}
     .badge-phd{background:rgba(26,74,46,.08);color:var(--ku-green);border:1px solid rgba(26,74,46,.2);}
     .badge-ms{background:rgba(212,98,42,.08);color:var(--ku-orange);border:1px solid rgba(212,98,42,.25);}
-    .badge-ug{background:rgba(30,77,140,.08);color:#1e4d8c;border:1px solid rgba(30,77,140,.2);}
-    .s-research{font-size:.82rem;color:var(--gray);line-height:1.65;}
-    .s-email{font-size:.75rem;color:var(--ku-green-mid);margin-top:10px;letter-spacing:.02em;}
+    .s-research{font-size:.82rem;color:var(--gray);line-height:1.66;}
 
     /* ALUMNI LIST */
     .alumni-list{display:flex;flex-direction:column;}
     .alumni-item{display:grid;grid-template-columns:80px 1fr 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(26,74,46,.08);transition:padding-left .2s;}
     .alumni-item:first-child{border-top:1px solid rgba(26,74,46,.08);}
     .alumni-item:hover{padding-left:8px;}
-    .a-year{font-family:'DM Serif Display',serif;font-size:.93rem;color:var(--ku-green-mid);}
+    .a-year{font-family:'DM Serif Display',serif;font-size:.9rem;color:var(--ku-green-mid);}
     .a-name{font-size:.9rem;color:var(--ku-green);}
     .a-name-kr{font-family:'Noto Sans KR',sans-serif;font-size:.8rem;color:var(--gray);margin-top:2px;}
     .a-pos{font-size:.83rem;color:var(--gray);}
-    .a-badge{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap;}
+    .a-badge{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap;}
 
     /* JOIN BANNER */
     .join-banner{background:var(--ku-green);border-radius:3px;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:36px;}
-    .join-banner h3{font-family:'DM Serif Display',serif;font-size:1.45rem;font-weight:400;color:#fff;margin-bottom:9px;}
-    .join-banner p{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.72;max-width:460px;}
-    .join-btn{display:inline-block;padding:11px 26px;background:#fff;color:var(--ku-green);font-size:.79rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;white-space:nowrap;transition:opacity .2s;flex-shrink:0;}
+    .join-banner h3{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;color:#fff;margin-bottom:9px;}
+    .join-banner p{font-size:.87rem;color:rgba(255,255,255,.65);line-height:1.72;max-width:460px;}
+    .join-btn{display:inline-block;padding:11px 26px;background:#fff;color:var(--ku-green);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;white-space:nowrap;flex-shrink:0;transition:opacity .2s;}
     .join-btn:hover{opacity:.85;}
 
     /* EMPTY */
-    .empty{text-align:center;padding:52px 20px;color:var(--gray);font-size:.9rem;line-height:1.8;grid-column:1/-1;}
-    .empty .ei{font-size:2.4rem;display:block;margin-bottom:14px;}
+    .empty{text-align:center;padding:44px 20px;color:var(--gray);font-size:.88rem;line-height:1.8;grid-column:1/-1;}
+    .empty .ei{font-size:2.2rem;display:block;margin-bottom:12px;}
 
     footer{background:var(--ku-green);color:rgba(255,255,255,.45);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;font-size:.73rem;letter-spacing:.04em;}
     footer a{color:rgba(255,255,255,.7);text-decoration:none;}footer a:hover{color:#fff;}
@@ -93,14 +82,12 @@
       nav{padding:0 20px;}.nav-links{display:none;}
       .page-header{padding:100px 24px 44px;}
       .section{padding:48px 24px;}
-      .faculty-card{grid-template-columns:1fr;gap:28px;}
-      .faculty-avatar{width:120px;height:140px;font-size:2.8rem;}
-      .student-grid{grid-template-columns:1fr;}
-      .alumni-item{grid-template-columns:68px 1fr;}
-      .a-pos,.a-badge{display:none;}
+      .student-grid{grid-template-columns:1fr 1fr;gap:12px;}
+      .alumni-item{grid-template-columns:64px 1fr;}.a-pos,.a-badge{display:none;}
       .join-banner{flex-direction:column;padding:30px 24px;}
       footer{flex-direction:column;gap:8px;text-align:center;padding:20px;}
     }
+    @media(max-width:480px){.student-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -108,78 +95,75 @@
 <nav>
   <a href="index.html" class="nav-logo">RES Lab <span class="nav-badge">Konkuk</span></a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="members.html" class="active">Members</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li class="nav-item has-dd">
+      <a href="#" class="active">Members</a>
+      <div class="dropdown">
+        <a href="professor.html">👤 Professor</a>
+        <a href="members.html" class="dd-active">🎓 Students &amp; Alumni</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="research.html">Research</a></li>
+    <li class="nav-item"><a href="gallery.html">Gallery</a></li>
+    <li class="nav-item"><a href="contact.html">Contact</a></li>
   </ul>
 </nav>
 
 <div class="page-header">
-  <p class="ph-eyebrow">RES Lab</p>
-  <h1>Lab <em>Members</em></h1>
+  <p class="ph-eyebrow">Members · Students &amp; Alumni</p>
+  <h1>Students &amp; <em>Alumni</em></h1>
 </div>
 
-<!-- FACULTY -->
+<!-- Ph.D. -->
 <section class="section alt">
-  <div class="sec-header"><h2>Faculty <span>교수</span></h2></div>
-  <div class="faculty-card">
-    <div class="faculty-avatar">박</div>
-    <div>
-      <div class="faculty-title">Assistant Professor · 조교수</div>
-      <div class="faculty-name">Dongha Park</div>
-      <div class="faculty-name-kr">박동하</div>
-      <p class="faculty-bio">Prof. Dongha Park studies real estate market behavior, housing economics, and urban policy. His research examines how public housing developments affect surrounding neighborhoods and how behavioral factors shape housing market decisions. He joined Konkuk University as Assistant Professor in March 2025, following his role as a researcher at the Gyeonggi Research Institute.</p>
-      <div>
-        <div class="drow"><span class="dlabel">Position</span><span class="dvalue">조교수, 건국대학교 부동산학과 (2025.3–현재)</span></div>
-        <div class="drow"><span class="dlabel">Ph.D.</span><span class="dvalue">서울대학교 도시계획학 (2020)</span></div>
-        <div class="drow"><span class="dlabel">Office</span><span class="dvalue">해봉부동산학관 705호</span></div>
-        <div class="drow"><span class="dlabel">Email</span><span class="dvalue">donghapark@konkuk.ac.kr</span></div>
-      </div>
-      <div class="interest-tags">
-        <span class="tag">부동산시장 참여행태</span>
-        <span class="tag">Housing Policy</span>
-        <span class="tag">부동산 심리·행동경제</span>
-        <span class="tag">Urban Planning</span>
-        <span class="tag">부동산계량분석</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Ph.D. STUDENTS -->
-<section class="section">
   <div class="sec-header"><h2>Ph.D. Students <span>박사과정</span></h2></div>
   <div class="student-grid">
-    <!-- 예시 카드 (정보 있으면 채워주세요) -->
-    <!--
     <div class="student-card">
-      <div class="s-avatar">홍</div>
-      <div class="s-name">Gildong Hong</div>
-      <div class="s-name-kr">홍길동</div>
+      <div class="s-avatar">정</div>
+      <div class="s-name">Hyeonju Jung</div>
+      <div class="s-name-kr">정현주</div>
       <span class="s-badge badge-phd">Ph.D.</span>
-      <div class="s-research">Research interests: Housing market behavior, behavioral economics</div>
-      <div class="s-email">gil@konkuk.ac.kr</div>
+      <div class="s-research">Research interests: 부동산 시장 참여행태, 주택 정책</div>
     </div>
-    -->
-    <div class="empty"><span class="ei">🎓</span><strong style="display:block;margin-bottom:6px;color:var(--ku-green);">모집 중 · Recruiting</strong>박사과정 학생을 모집하고 있습니다.</div>
   </div>
 </section>
 
-<!-- M.S. STUDENTS -->
-<section class="section alt">
+<!-- M.S. -->
+<section class="section">
   <div class="sec-header"><h2>M.S. Students <span>석사과정</span></h2></div>
   <div class="student-grid">
-    <div class="empty"><span class="ei">📚</span><strong style="display:block;margin-bottom:6px;color:var(--ku-green);">모집 중 · Recruiting</strong>석사과정 학생을 모집하고 있습니다.</div>
-  </div>
-</section>
 
-<!-- UNDERGRADUATE -->
-<section class="section">
-  <div class="sec-header"><h2>Undergraduate Students <span>학부 연구생</span></h2></div>
-  <div class="student-grid">
-    <div class="empty"><span class="ei">🔬</span><strong style="display:block;margin-bottom:6px;color:var(--ku-green);">모집 중 · Recruiting</strong>학부 연구생을 모집하고 있습니다.</div>
+    <div class="student-card">
+      <div class="s-avatar">원</div>
+      <div class="s-name">Jongpil Won</div>
+      <div class="s-name-kr">원종필</div>
+      <span class="s-badge badge-ms">M.S.</span>
+      <div class="s-research">Research interests: 부동산 경제, 도시 정책</div>
+    </div>
+
+    <div class="student-card">
+      <div class="s-avatar">이</div>
+      <div class="s-name">Hyeonseok Lee</div>
+      <div class="s-name-kr">이현석</div>
+      <span class="s-badge badge-ms">M.S.</span>
+      <div class="s-research">Research interests: 행동경제학, 부동산 심리</div>
+    </div>
+
+    <div class="student-card">
+      <div class="s-avatar">이</div>
+      <div class="s-name">Jungseok Lee</div>
+      <div class="s-name-kr">이정석</div>
+      <span class="s-badge badge-ms">M.S.</span>
+      <div class="s-research">Research interests: 공공임대주택, 주거 복지</div>
+    </div>
+
+    <div class="student-card">
+      <div class="s-avatar">강</div>
+      <div class="s-name">Sehyun Kang</div>
+      <div class="s-name-kr">강세현</div>
+      <span class="s-badge badge-ms">M.S.</span>
+      <div class="s-research">Research interests: 부동산 정책, 계량 분석</div>
+    </div>
+
   </div>
 </section>
 
@@ -187,16 +171,9 @@
 <section class="section alt">
   <div class="sec-header"><h2>Alumni <span>졸업생</span></h2></div>
   <div class="alumni-list">
-    <!-- 예시
-    <div class="alumni-item">
-      <span class="a-year">2027</span>
-      <div><div class="a-name">Gildong Hong</div><div class="a-name-kr">홍길동</div></div>
-      <div class="a-pos">→ Assistant Professor, XX University</div>
-      <span class="a-badge badge-phd">Ph.D.</span>
-    </div>
-    -->
-    <div style="text-align:center;padding:44px 20px;color:var(--gray);font-size:.9rem;">
-      연구실 설립(2025) 이후 졸업생 명단이 업데이트됩니다.<br>Alumni will be listed here after graduation.
+    <div style="text-align:center;padding:40px 20px;color:var(--gray);font-size:.88rem;line-height:1.8;">
+      연구실 설립(2025) 이후 졸업생 명단이 업데이트됩니다.<br>
+      Alumni will be listed here after graduation.
     </div>
   </div>
 </section>
@@ -206,7 +183,7 @@
   <div class="join-banner">
     <div>
       <h3>Join Our Lab</h3>
-      <p>부동산 시장, 도시 정책, 행동경제학에 관심 있는 석·박사과정 학생을 모집합니다. 관심 있는 분은 이메일로 연락해주세요.<br>We welcome motivated students interested in real estate economics, housing policy, and behavioral research.</p>
+      <p>부동산 시장, 도시 정책, 행동경제학에 관심 있는 석·박사과정 학생을 모집합니다. CV와 간단한 연구 관심사를 이메일로 보내주세요.<br>We welcome motivated students interested in real estate economics and housing policy.</p>
     </div>
     <a href="mailto:donghapark@konkuk.ac.kr" class="join-btn">Contact PI</a>
   </div>
