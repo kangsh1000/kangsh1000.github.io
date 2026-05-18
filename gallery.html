@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery · RES Lab @ Konkuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ku-green:#1a4a2e;--ku-green-mid:#2d6e45;--ku-green-light:#4a9e68;--ku-white:#fff;--ku-orange:#d4622a;--cream:#f7f6f2;--gray:#6b7280;--border:rgba(26,74,46,0.13);}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans','Noto Sans KR',sans-serif;background:var(--cream);color:var(--ku-green);font-weight:300;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:60px;background:rgba(26,74,46,0.97);backdrop-filter:blur(12px);}
+    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:9px;}
+    .nav-badge{background:#fff;color:var(--ku-green);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links li a{display:block;padding:0 15px;height:60px;line-height:60px;text-decoration:none;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s;}
+    .nav-links li a:hover,.nav-links li a.active{color:#fff;}
+
+    .page-header{padding:110px 64px 56px;background:var(--ku-green);position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;}
+    .ph-eyebrow{position:relative;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ku-green-light);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .ph-eyebrow::before{content:'';width:22px;height:2px;background:var(--ku-green-light);border-radius:2px;}
+    .page-header h1{position:relative;font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:400;color:#fff;line-height:1.15;}
+    .page-header h1 em{font-style:italic;color:rgba(255,255,255,.55);}
+
+    .section{padding:68px 64px;}
+    .section.alt{background:#fff;}
+    .sec-header{display:flex;align-items:center;gap:18px;margin-bottom:40px;}
+    .sec-header h2{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;white-space:nowrap;}
+    .sec-header h2 span{font-family:'Noto Sans KR',sans-serif;font-size:.86rem;color:var(--gray);margin-left:8px;}
+    .sec-header::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* FILTER */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+    .filter-btn{padding:7px 16px;border:1px solid var(--border);border-radius:2px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);background:#fff;cursor:pointer;transition:all .2s;}
+    .filter-btn:hover,.filter-btn.active{background:var(--ku-green);color:#fff;border-color:var(--ku-green);}
+
+    /* GALLERY GRID */
+    .gallery-grid{columns:3;gap:16px;}
+    .gallery-item{break-inside:avoid;margin-bottom:16px;position:relative;overflow:hidden;border-radius:3px;cursor:pointer;}
+    .gallery-item img{width:100%;display:block;transition:transform .35s ease;}
+    .gallery-item:hover img{transform:scale(1.04);}
+    .gallery-item.hidden{display:none;}
+
+    /* placeholder boxes when no real images */
+    .gallery-placeholder{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,var(--ku-green) 0%,var(--ku-green-mid) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.6);font-size:.82rem;letter-spacing:.04em;border-radius:3px;transition:transform .35s;}
+    .gallery-placeholder.tall{aspect-ratio:3/4;}
+    .gallery-placeholder .pi{font-size:2.2rem;}
+    .gallery-item:hover .gallery-placeholder{transform:scale(1.03);}
+
+    .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,74,46,.85) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:18px 16px;}
+    .gallery-item:hover .gallery-overlay{opacity:1;}
+    .gallery-caption{color:#fff;font-size:.8rem;line-height:1.5;}
+    .gallery-caption strong{display:block;font-size:.85rem;margin-bottom:2px;}
+    .gallery-tag{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ku-green-light);}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+    .lightbox.open{opacity:1;pointer-events:all;}
+    .lb-inner{position:relative;max-width:860px;width:90%;max-height:85vh;}
+    .lb-inner img{width:100%;max-height:85vh;object-fit:contain;border-radius:3px;}
+    .lb-placeholder{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--ku-green),var(--ku-green-mid));border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,.3);}
+    .lb-caption{color:rgba(255,255,255,.75);font-size:.85rem;text-align:center;margin-top:14px;line-height:1.6;}
+    .lb-close{position:absolute;top:-40px;right:0;background:none;border:none;color:rgba(255,255,255,.7);font-size:1.6rem;cursor:pointer;transition:color .2s;line-height:1;}
+    .lb-close:hover{color:#fff;}
+    .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:1.2rem;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;}
+    .lb-prev{left:-60px;}.lb-next{right:-60px;}
+    .lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.2);}
+
+    /* UPLOAD HINT */
+    .upload-hint{background:rgba(26,74,46,.06);border:1px dashed rgba(26,74,46,.25);border-radius:3px;padding:32px;text-align:center;margin-bottom:36px;}
+    .upload-hint p{font-size:.87rem;color:var(--gray);line-height:1.75;}
+    .upload-hint strong{color:var(--ku-green);}
+
+    footer{background:var(--ku-green);color:rgba(255,255,255,.45);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;font-size:.73rem;letter-spacing:.04em;}
+    footer a{color:rgba(255,255,255,.7);text-decoration:none;}footer a:hover{color:#fff;}
+
+    @media(max-width:900px){
+      nav{padding:0 20px;}.nav-links{display:none;}
+      .page-header{padding:100px 24px 44px;}
+      .section{padding:48px 24px;}
+      .gallery-grid{columns:2;}
+      footer{flex-direction:column;gap:8px;text-align:center;padding:20px;}
+    }
+    @media(max-width:540px){.gallery-grid{columns:1;}.lb-prev{left:-10px;}.lb-next{right:-10px;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">RES Lab <span class="nav-badge">Konkuk</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="members.html">Members</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="ph-eyebrow">RES Lab</p>
+  <h1>Lab <em>Gallery</em></h1>
+</div>
+
+<section class="section">
+  <div class="sec-header"><h2>Photos <span>사진</span></h2></div>
+
+  <!-- 사진 추가 방법 안내 -->
+  <div class="upload-hint">
+    <p>
+      <strong>📸 사진 추가 방법</strong><br>
+      GitHub 저장소에 <code>images/</code> 폴더를 만들고 사진을 업로드한 후,<br>
+      아래 갤러리 아이템의 <code>src</code>를 <code>images/파일명.jpg</code> 로 교체하면 됩니다.<br>
+      실제 사진이 없는 항목은 초록색 박스로 표시됩니다.
+    </p>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+    <button class="filter-btn" onclick="filterGallery('conference',this)">Conference</button>
+    <button class="filter-btn" onclick="filterGallery('lab',this)">Lab Life</button>
+    <button class="filter-btn" onclick="filterGallery('field',this)">Field</button>
+    <button class="filter-btn" onclick="filterGallery('award',this)">Awards</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- 실제 사진이 있으면: <img src="images/photo1.jpg" alt="설명"> 로 교체 -->
+
+    <div class="gallery-item" data-cat="conference" data-caption="학술대회 발표" data-sub="Conference, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder"><span class="pi">🎤</span><span>Conference</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>학술대회 발표</strong><span class="gallery-tag">Conference · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item tall" data-cat="lab" data-caption="연구실 미팅" data-sub="Lab Life, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder tall"><span class="pi">🔬</span><span>Lab Meeting</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>연구실 미팅</strong><span class="gallery-tag">Lab Life · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-cat="award" data-caption="수상" data-sub="Award, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#8a5a1a,#c9a84c);"><span class="pi">🏆</span><span>Award</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>수상</strong><span class="gallery-tag">Award · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-cat="field" data-caption="현장 조사" data-sub="Field Research, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a3a6e,#2d5ea0);"><span class="pi">🏙️</span><span>Field Research</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>현장 조사</strong><span class="gallery-tag">Field · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item tall" data-cat="conference" data-caption="포스터 발표" data-sub="Conference, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder tall"><span class="pi">📋</span><span>Poster Session</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>포스터 발표</strong><span class="gallery-tag">Conference · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-cat="lab" data-caption="연구실 세미나" data-sub="Lab Life, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder"><span class="pi">📖</span><span>Seminar</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>연구실 세미나</strong><span class="gallery-tag">Lab Life · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-cat="lab" data-caption="연구실 단체사진" data-sub="Lab Life, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder"><span class="pi">📸</span><span>Group Photo</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>연구실 단체사진</strong><span class="gallery-tag">Lab Life · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item" data-cat="field" data-caption="도시 현장 조사" data-sub="Field Research, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a3a6e,#2d5ea0);"><span class="pi">🗺️</span><span>Urban Survey</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>도시 현장 조사</strong><span class="gallery-tag">Field · 2025</span></div></div>
+    </div>
+
+    <div class="gallery-item tall" data-cat="lab" data-caption="워크숍" data-sub="Lab Life, 2025" onclick="openLB(this)">
+      <div class="gallery-placeholder tall"><span class="pi">💡</span><span>Workshop</span></div>
+      <div class="gallery-overlay"><div class="gallery-caption"><strong>워크숍</strong><span class="gallery-tag">Lab Life · 2025</span></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLB()">✕</button>
+    <button class="lb-prev" onclick="event.stopPropagation();moveLB(-1)">‹</button>
+    <button class="lb-next" onclick="event.stopPropagation();moveLB(1)">›</button>
+    <div id="lbContent"></div>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Real Estate Science Laboratory · Konkuk University</span>
+  <span><a href="mailto:donghapark@konkuk.ac.kr">donghapark@konkuk.ac.kr</a></span>
+</footer>
+
+<script>
+  let items = [], cur = 0;
+
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat);
+    });
+  }
+
+  function openLB(el) {
+    items = [...document.querySelectorAll('.gallery-item:not(.hidden)')];
+    cur = items.indexOf(el);
+    showLB();
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function showLB() {
+    const el = items[cur];
+    const img = el.querySelector('img');
+    const ph  = el.querySelector('.gallery-placeholder');
+    const content = document.getElementById('lbContent');
+    if (img) {
+      content.innerHTML = `<img src="${img.src}" alt="">`;
+    } else {
+      const icon = ph ? ph.querySelector('.pi').textContent : '🖼️';
+      content.innerHTML = `<div class="lb-placeholder">${icon}</div>`;
+    }
+    document.getElementById('lbCaption').innerHTML =
+      `<strong>${el.dataset.caption}</strong><br><span style="font-size:.78rem;opacity:.6;">${el.dataset.sub}</span>`;
+  }
+
+  function moveLB(dir) {
+    cur = (cur + dir + items.length) % items.length;
+    showLB();
+  }
+
+  function closeLB(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lb-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft')  moveLB(-1);
+    if (e.key === 'ArrowRight') moveLB(1);
+    if (e.key === 'Escape')     closeLB();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · RES Lab @ Konkuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ku-green:#1a4a2e;--ku-green-mid:#2d6e45;--ku-green-light:#4a9e68;--ku-white:#fff;--ku-orange:#d4622a;--cream:#f7f6f2;--gray:#6b7280;--border:rgba(26,74,46,0.13);}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans','Noto Sans KR',sans-serif;background:var(--cream);color:var(--ku-green);font-weight:300;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:60px;background:rgba(26,74,46,0.97);backdrop-filter:blur(12px);}
+    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:9px;}
+    .nav-badge{background:#fff;color:var(--ku-green);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links li a{display:block;padding:0 15px;height:60px;line-height:60px;text-decoration:none;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s;}
+    .nav-links li a:hover,.nav-links li a.active{color:#fff;}
+
+    .page-header{padding:110px 64px 56px;background:var(--ku-green);position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;}
+    .ph-eyebrow{position:relative;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ku-green-light);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .ph-eyebrow::before{content:'';width:22px;height:2px;background:var(--ku-green-light);border-radius:2px;}
+    .page-header h1{position:relative;font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:400;color:#fff;line-height:1.15;}
+    .page-header h1 em{font-style:italic;color:rgba(255,255,255,.55);}
+
+    .section{padding:68px 64px;}
+    .section.alt{background:#fff;}
+    .sec-header{display:flex;align-items:center;gap:18px;margin-bottom:40px;}
+    .sec-header h2{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;white-space:nowrap;}
+    .sec-header h2 span{font-family:'Noto Sans KR',sans-serif;font-size:.86rem;color:var(--gray);margin-left:8px;}
+    .sec-header::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* CONTACT GRID */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+    .contact-info h3{font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400;margin-bottom:28px;line-height:1.4;}
+    .citem{display:flex;gap:14px;font-size:.87rem;color:var(--gray);margin-bottom:16px;align-items:flex-start;}
+    .clabel{width:52px;flex-shrink:0;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;}
+
+    /* MAP EMBED */
+    .map-embed{border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .map-embed iframe{width:100%;height:320px;border:none;display:block;filter:grayscale(20%);}
+
+    /* INFO CARDS */
+    .info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;}
+    .info-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:28px 22px;text-align:center;}
+    .info-card .ic-icon{font-size:1.8rem;margin-bottom:12px;}
+    .info-card h4{font-family:'DM Serif Display',serif;font-size:.95rem;font-weight:400;margin-bottom:8px;}
+    .info-card p{font-size:.82rem;color:var(--gray);line-height:1.65;}
+
+    /* JOIN BANNER */
+    .join-banner{background:var(--ku-green);border-radius:3px;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:36px;margin-top:20px;}
+    .join-banner h3{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;color:#fff;margin-bottom:9px;}
+    .join-banner p{font-size:.87rem;color:rgba(255,255,255,.65);line-height:1.72;max-width:460px;}
+    .join-btn{display:inline-block;padding:11px 26px;background:#fff;color:var(--ku-green);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;white-space:nowrap;transition:opacity .2s;flex-shrink:0;}
+    .join-btn:hover{opacity:.85;}
+
+    footer{background:var(--ku-green);color:rgba(255,255,255,.45);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;font-size:.73rem;letter-spacing:.04em;}
+    footer a{color:rgba(255,255,255,.7);text-decoration:none;}footer a:hover{color:#fff;}
+
+    @media(max-width:900px){
+      nav{padding:0 20px;}.nav-links{display:none;}
+      .page-header{padding:100px 24px 44px;}
+      .section{padding:48px 24px;}
+      .contact-grid{grid-template-columns:1fr;}
+      .info-cards{grid-template-columns:1fr;}
+      .join-banner{flex-direction:column;padding:30px 24px;}
+      footer{flex-direction:column;gap:8px;text-align:center;padding:20px;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">RES Lab <span class="nav-badge">Konkuk</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="members.html">Members</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="ph-eyebrow">RES Lab</p>
+  <h1>Contact <em>Us</em></h1>
+</div>
+
+<section class="section alt">
+  <div class="sec-header"><h2>Location & Contact <span>오시는 길</span></h2></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Real Estate Science Laboratory<br>
+        <span style="font-family:'Noto Sans KR';font-size:.88rem;color:var(--gray);">건국대학교 부동산과학연구실</span>
+      </h3>
+      <div class="citem"><span class="clabel">주소</span><span>해봉부동산학관 705호<br>건국대학교, 능동로 120<br>광진구, 서울특별시 05029</span></div>
+      <div class="citem"><span class="clabel">Tel</span><span>02-450-3587</span></div>
+      <div class="citem"><span class="clabel">Email</span><span>donghapark@konkuk.ac.kr</span></div>
+      <div class="citem"><span class="clabel">Hours</span><span>월–금 · 09:00–18:00</span></div>
+      <div class="citem"><span class="clabel">교통</span><span>지하철 2호선 건대입구역 2번 출구 도보 15분<br>또는 5호선 아차산역 4번 출구 도보 10분</span></div>
+    </div>
+    <div class="map-embed">
+      <!-- 실제 구글 지도 embed로 교체 가능 -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.9!2d127.0723!3d37.5407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca5d6aa4a5555%3A0x1234567890abcdef!2z6rK96riw64yA7ZWZ6rWQIOuCtOuPhOyVhOuemO2ZmOyVhA!5e0!3m2!1sko!2skr!4v1234567890"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="ic-icon">🚇</div>
+      <h4>지하철</h4>
+      <p>2호선 건대입구역 2번 출구<br>도보 약 15분</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">🚌</div>
+      <h4>버스</h4>
+      <p>건국대학교 정문 정류장<br>다수 노선 운행</p>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">🅿️</div>
+      <h4>주차</h4>
+      <p>캠퍼스 내 방문자 주차<br>해봉부동산학관 인근</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-header"><h2>Join Us <span>연구실 지원</span></h2></div>
+  <div class="join-banner">
+    <div>
+      <h3>Prospective Students</h3>
+      <p>부동산 시장, 도시 정책, 행동경제학에 관심 있는 석·박사과정 학생을 모집합니다. CV와 간단한 연구 관심사를 이메일로 보내주세요.<br>We welcome motivated students interested in real estate economics and housing policy. Please send your CV and a brief statement of research interests.</p>
+    </div>
+    <a href="mailto:donghapark@konkuk.ac.kr" class="join-btn">Send Email</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Real Estate Science Laboratory · Konkuk University</span>
+  <span>Department of Real Estate Studies · <a href="mailto:donghapark@konkuk.ac.kr">donghapark@konkuk.ac.kr</a></span>
+</footer>
+</body>
+</html>

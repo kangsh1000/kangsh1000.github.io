@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research · RES Lab @ Konkuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ku-green:#1a4a2e;--ku-green-mid:#2d6e45;--ku-green-light:#4a9e68;--ku-white:#fff;--ku-orange:#d4622a;--cream:#f7f6f2;--gray:#6b7280;--border:rgba(26,74,46,0.13);}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans','Noto Sans KR',sans-serif;background:var(--cream);color:var(--ku-green);font-weight:300;}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:60px;background:rgba(26,74,46,0.97);backdrop-filter:blur(12px);}
+    .nav-logo{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:9px;}
+    .nav-badge{background:#fff;color:var(--ku-green);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;}
+    .nav-links{display:flex;list-style:none;}
+    .nav-links li a{display:block;padding:0 15px;height:60px;line-height:60px;text-decoration:none;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .2s;}
+    .nav-links li a:hover,.nav-links li a.active{color:#fff;}
+
+    .page-header{padding:110px 64px 56px;background:var(--ku-green);position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;}
+    .ph-eyebrow{position:relative;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ku-green-light);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+    .ph-eyebrow::before{content:'';width:22px;height:2px;background:var(--ku-green-light);border-radius:2px;}
+    .page-header h1{position:relative;font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:400;color:#fff;line-height:1.15;}
+    .page-header h1 em{font-style:italic;color:rgba(255,255,255,.55);}
+
+    .section{padding:68px 64px;}
+    .section.alt{background:#fff;}
+    .sec-header{display:flex;align-items:center;gap:18px;margin-bottom:40px;}
+    .sec-header h2{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;white-space:nowrap;}
+    .sec-header h2 span{font-family:'Noto Sans KR',sans-serif;font-size:.86rem;color:var(--gray);margin-left:8px;}
+    .sec-header::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* FILTER TABS */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;}
+    .filter-btn{padding:7px 16px;border:1px solid var(--border);border-radius:2px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);background:#fff;cursor:pointer;transition:all .2s;}
+    .filter-btn:hover,.filter-btn.active{background:var(--ku-green);color:#fff;border-color:var(--ku-green);}
+
+    /* PUBLICATIONS */
+    .pub-list{display:flex;flex-direction:column;}
+    .pub-item{display:grid;grid-template-columns:80px 1fr auto;gap:28px;align-items:start;padding:26px 0;border-bottom:1px solid rgba(26,74,46,.08);transition:padding-left .2s;}
+    .pub-item:first-child{border-top:1px solid rgba(26,74,46,.08);}
+    .pub-item:hover{padding-left:8px;}
+    .pub-item.hidden{display:none;}
+    .pub-year{font-family:'DM Serif Display',serif;font-size:.95rem;color:var(--ku-green-mid);padding-top:3px;}
+    .pub-title{font-size:.92rem;line-height:1.62;color:var(--ku-green);margin-bottom:5px;font-weight:400;}
+    .pub-authors{font-size:.8rem;color:var(--gray);margin-bottom:4px;}
+    .pub-venue{font-size:.8rem;color:var(--ku-green-mid);font-style:italic;margin-bottom:6px;}
+    .pub-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+    .pub-link{font-size:.73rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ku-green);border:1px solid var(--border);padding:3px 10px;border-radius:2px;text-decoration:none;transition:all .2s;}
+    .pub-link:hover{background:var(--ku-green);color:#fff;border-color:var(--ku-green);}
+    .pub-badge{font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px;margin-top:2px;white-space:nowrap;height:fit-content;}
+    .badge-ssci{background:rgba(26,74,46,.08);color:var(--ku-green);border:1px solid rgba(26,74,46,.2);}
+    .badge-kci{background:rgba(212,98,42,.08);color:var(--ku-orange);border:1px solid rgba(212,98,42,.25);}
+
+    /* RESEARCH AREAS */
+    .area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .area-card{border:1px solid var(--border);border-radius:3px;padding:32px 24px;background:#fff;transition:transform .25s,border-color .25s;position:relative;overflow:hidden;}
+    .area-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ku-green);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+    .area-card:hover{transform:translateY(-3px);border-color:var(--ku-green-light);}
+    .area-card:hover::before{transform:scaleX(1);}
+    .area-icon{font-size:1.6rem;margin-bottom:13px;}
+    .area-card h3{font-family:'DM Serif Display',serif;font-size:1rem;font-weight:400;margin-bottom:5px;}
+    .area-card .kr-sub{font-family:'Noto Sans KR',sans-serif;font-size:.77rem;color:var(--ku-green-mid);margin-bottom:11px;}
+    .area-card p{font-size:.84rem;color:var(--gray);line-height:1.74;}
+
+    footer{background:var(--ku-green);color:rgba(255,255,255,.45);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;font-size:.73rem;letter-spacing:.04em;}
+    footer a{color:rgba(255,255,255,.7);text-decoration:none;}footer a:hover{color:#fff;}
+
+    @media(max-width:900px){
+      nav{padding:0 20px;}.nav-links{display:none;}
+      .page-header{padding:100px 24px 44px;}
+      .section{padding:48px 24px;}
+      .pub-item{grid-template-columns:62px 1fr;}.pub-badge{display:none;}
+      .area-grid{grid-template-columns:1fr;}
+      footer{flex-direction:column;gap:8px;text-align:center;padding:20px;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">RES Lab <span class="nav-badge">Konkuk</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="members.html">Members</a></li>
+    <li><a href="research.html" class="active">Research</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="ph-eyebrow">RES Lab</p>
+  <h1>Research &amp; <em>Publications</em></h1>
+</div>
+
+<!-- RESEARCH AREAS -->
+<section class="section alt">
+  <div class="sec-header"><h2>Research Areas <span>연구 분야</span></h2></div>
+  <div class="area-grid">
+    <div class="area-card"><div class="area-icon">🏘️</div><h3>Real Estate Market Behavior</h3><p class="kr-sub">부동산시장 참여행태</p><p>Investigating how psychological and behavioral factors drive housing market participation and decision-making among buyers, sellers, and investors.</p></div>
+    <div class="area-card"><div class="area-icon">📜</div><h3>Housing Policy & Economics</h3><p class="kr-sub">부동산 정책 · 경제</p><p>Empirical evaluation of public housing programs, rental regulations, and urban development policies and their spillover effects on communities.</p></div>
+    <div class="area-card"><div class="area-icon">🧠</div><h3>Behavioral Economics</h3><p class="kr-sub">부동산 심리 · 행동경제학</p><p>Applying behavioral economic frameworks to understand sentiment effects, cognitive biases, and irrational decision patterns in real estate markets.</p></div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="section">
+  <div class="sec-header"><h2>Publications <span>논문</span></h2></div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterPubs('all',this)">All</button>
+    <button class="filter-btn" onclick="filterPubs('ssci',this)">SSCI</button>
+    <button class="filter-btn" onclick="filterPubs('kci',this)">KCI</button>
+    <button class="filter-btn" onclick="filterPubs('2024',this)">2024</button>
+    <button class="filter-btn" onclick="filterPubs('2023',this)">2023</button>
+  </div>
+
+  <div class="pub-list" id="pubList">
+
+    <div class="pub-item" data-type="kci" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div>
+        <div class="pub-title">초등학교 통학구역을 고려한 공공임대주택의 주변 주택가격 영향 분석</div>
+        <div class="pub-authors">박동하 외 (공동저자)</div>
+        <div class="pub-venue">도시부동산연구 · Vol. 15(3), pp. 131–151</div>
+        <div class="pub-links"><a class="pub-link" href="#">PDF</a></div>
+      </div>
+      <span class="pub-badge badge-kci">KCI</span>
+    </div>
+
+    <div class="pub-item" data-type="kci" data-year="2024">
+      <span class="pub-year">2024</span>
+      <div>
+        <div class="pub-title">공공임대주택 준공 전후 인접 건조환경의 변화에 대한 탐색적 분석 연구</div>
+        <div class="pub-authors">박동하 외 (제1저자)</div>
+        <div class="pub-venue">부동산정책연구 · Vol. 25(2), pp. 30–48</div>
+        <div class="pub-links"><a class="pub-link" href="#">PDF</a></div>
+      </div>
+      <span class="pub-badge badge-kci">KCI</span>
+    </div>
+
+    <div class="pub-item" data-type="kci" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div>
+        <div class="pub-title">실물옵션이론을 이용한 다계층 MBS의 감정평가</div>
+        <div class="pub-authors">박동하 외 (공동저자)</div>
+        <div class="pub-venue">부동산정책연구 · Vol. 24(1), pp. 86–107</div>
+        <div class="pub-links"><a class="pub-link" href="#">PDF</a></div>
+      </div>
+      <span class="pub-badge badge-kci">KCI</span>
+    </div>
+
+    <div class="pub-item" data-type="ssci" data-year="2023">
+      <span class="pub-year">2023</span>
+      <div>
+        <div class="pub-title">Racial Disparities in Unemployment Benefits among U.S. Mortgage Borrowers during COVID-19</div>
+        <div class="pub-authors">Dongha Park et al.</div>
+        <div class="pub-venue">Journal of Housing and the Built Environment · Vol. 38, pp. 1619–1649</div>
+        <div class="pub-links"><a class="pub-link" href="#">PDF</a></div>
+      </div>
+      <span class="pub-badge badge-ssci">SSCI</span>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Real Estate Science Laboratory · Konkuk University</span>
+  <span><a href="mailto:donghapark@konkuk.ac.kr">donghapark@konkuk.ac.kr</a></span>
+</footer>
+
+<script>
+function filterPubs(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-item').forEach(item => {
+    if (type === 'all') { item.classList.remove('hidden'); return; }
+    const match = item.dataset.type === type || item.dataset.year === type;
+    item.classList.toggle('hidden', !match);
+  });
+}
+</script>
+</body>
+</html>
