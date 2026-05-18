@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RES Lab @ Konkuk University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ku-green:       #1a4a2e;
+      --ku-green-mid:   #2d6e45;
+      --ku-green-light: #4a9e68;
+      --ku-white:       #ffffff;
+      --ku-orange:      #d4622a;
+      --cream:          #f7f6f2;
+      --gray:           #6b7280;
+      --border:         rgba(26,74,46,0.15);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans','Noto Sans KR',sans-serif; background:var(--cream); color:var(--ku-green); font-weight:300; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 64px; height:62px;
+      background:rgba(26,74,46,0.97); backdrop-filter:blur(12px);
+    }
+    .nav-logo {
+      font-family:'DM Serif Display',serif; font-size:1.1rem;
+      color:#fff; text-decoration:none; letter-spacing:.04em;
+      display:flex; align-items:center; gap:10px;
+    }
+    .nav-logo-badge {
+      background:#fff; color:var(--ku-green);
+      font-size:.65rem; font-family:'DM Sans',sans-serif; font-weight:500;
+      letter-spacing:.12em; text-transform:uppercase;
+      padding:3px 7px; border-radius:2px;
+    }
+    .nav-links { display:flex; list-style:none; }
+    .nav-item { position:relative; }
+    .nav-item > a {
+      display:block; padding:0 16px; height:62px; line-height:62px;
+      text-decoration:none; font-size:.78rem; letter-spacing:.1em;
+      text-transform:uppercase; color:rgba(255,255,255,.65);
+      transition:color .2s; white-space:nowrap;
+    }
+    .nav-item > a:hover,
+    .nav-item:hover > a { color:#fff; }
+
+    /* dropdown arrow indicator */
+    .has-dropdown > a::after {
+      content:' ▾'; font-size:.6rem; opacity:.6;
+    }
+
+    /* dropdown */
+    .dropdown {
+      position:absolute; top:62px; left:0;
+      background:rgba(20,58,36,0.98); backdrop-filter:blur(12px);
+      min-width:190px; border-top:2px solid var(--ku-green-light);
+      opacity:0; pointer-events:none;
+      transform:translateY(-6px);
+      transition:opacity .2s, transform .2s;
+      box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    }
+    .nav-item:hover .dropdown { opacity:1; pointer-events:all; transform:translateY(0); }
+    .dropdown a {
+      display:flex; align-items:center; gap:10px;
+      padding:13px 20px;
+      font-size:.76rem; letter-spacing:.08em; text-transform:uppercase;
+      color:rgba(255,255,255,.6); text-decoration:none;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      transition:background .15s, color .15s;
+    }
+    .dropdown a:last-child { border-bottom:none; }
+    .dropdown a:hover { background:rgba(255,255,255,.07); color:#fff; }
+    .dropdown a .dd-icon { font-size:.9rem; width:18px; text-align:center; }
+
+    /* HERO */
+    .hero {
+      padding:130px 64px 90px;
+      display:grid; grid-template-columns:1.1fr 0.9fr;
+      gap:80px; align-items:center; min-height:88vh;
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background-image:
+        linear-gradient(var(--border) 1px,transparent 1px),
+        linear-gradient(90deg,var(--border) 1px,transparent 1px);
+      background-size:48px 48px; opacity:.35; pointer-events:none;
+    }
+    .hero-left { position:relative; z-index:1; }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--ku-green-mid); margin-bottom:22px;
+      opacity:0; animation:fadeUp .7s ease forwards .1s;
+    }
+    .hero-eyebrow::before {
+      content:''; width:28px; height:2px;
+      background:var(--ku-green-light); border-radius:2px;
+    }
+    .hero h1 {
+      font-family:'DM Serif Display',serif;
+      font-size:clamp(2.6rem,4.2vw,3.8rem);
+      line-height:1.12; font-weight:400;
+      opacity:0; animation:fadeUp .7s ease forwards .22s;
+    }
+    .hero h1 em { font-style:italic; color:var(--ku-green-mid); }
+    .hero-sub {
+      margin-top:26px; font-size:.97rem; line-height:1.82;
+      color:var(--gray); max-width:500px;
+      opacity:0; animation:fadeUp .7s ease forwards .36s;
+    }
+    .hero-sub .kr {
+      display:block; font-family:'Noto Sans KR',sans-serif;
+      font-size:.86rem; color:var(--ku-green-mid); margin-top:8px; opacity:.75;
+    }
+    .hero-cta {
+      margin-top:36px; display:flex; gap:14px;
+      opacity:0; animation:fadeUp .7s ease forwards .48s;
+    }
+    .btn-primary {
+      display:inline-block; padding:11px 26px;
+      background:var(--ku-green); color:#fff;
+      font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+      text-decoration:none; border-radius:2px; transition:background .2s;
+    }
+    .btn-primary:hover { background:var(--ku-green-mid); }
+    .btn-secondary {
+      display:inline-block; padding:11px 26px;
+      border:1px solid var(--ku-green); color:var(--ku-green);
+      font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+      text-decoration:none; border-radius:2px;
+      transition:background .2s, color .2s;
+    }
+    .btn-secondary:hover { background:var(--ku-green); color:#fff; }
+
+    .hero-right {
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; gap:16px;
+      opacity:0; animation:fadeUp .7s ease forwards .55s;
+    }
+    .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .stat-card {
+      background:#fff; border:1px solid var(--border);
+      border-radius:3px; padding:24px 22px;
+    }
+    .stat-card.accent { background:var(--ku-green); border-color:var(--ku-green); }
+    .stat-card.accent .stat-num,
+    .stat-card.accent .stat-label { color:#fff; }
+    .stat-card.accent .stat-label { opacity:.65; }
+    .stat-num {
+      font-family:'DM Serif Display',serif; font-size:2rem;
+      color:var(--ku-green); display:block; margin-bottom:4px;
+    }
+    .stat-label { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
+
+    /* SECTIONS */
+    .section { padding:80px 64px; }
+    .section.alt { background:#fff; }
+    .section-header { display:flex; align-items:center; gap:18px; margin-bottom:52px; }
+    .section-header h2 {
+      font-family:'DM Serif Display',serif; font-size:1.6rem;
+      font-weight:400; white-space:nowrap;
+    }
+    .section-header h2 span {
+      font-family:'Noto Sans KR',sans-serif; font-size:.9rem; color:var(--gray); margin-left:10px;
+    }
+    .section-header::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    /* RESEARCH */
+    .research-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .research-card {
+      border:1px solid var(--border); border-radius:3px;
+      padding:36px 28px; background:#fff;
+      transition:border-color .25s, transform .25s;
+      position:relative; overflow:hidden;
+    }
+    .research-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:var(--ku-green); transform:scaleX(0);
+      transform-origin:left; transition:transform .3s ease;
+    }
+    .research-card:hover { transform:translateY(-3px); border-color:var(--ku-green-light); }
+    .research-card:hover::before { transform:scaleX(1); }
+    .research-icon { font-size:1.7rem; margin-bottom:16px; }
+    .research-card h3 {
+      font-family:'DM Serif Display',serif; font-size:1.05rem;
+      font-weight:400; margin-bottom:6px; line-height:1.35;
+    }
+    .research-card .kr-sub {
+      font-family:'Noto Sans KR',sans-serif; font-size:.8rem;
+      color:var(--ku-green-mid); margin-bottom:14px;
+    }
+    .research-card p { font-size:.87rem; color:var(--gray); line-height:1.78; }
+
+    /* PUBLICATIONS */
+    .pub-list { display:flex; flex-direction:column; }
+    .pub-item {
+      display:grid; grid-template-columns:72px 1fr auto;
+      gap:28px; align-items:start; padding:26px 0;
+      border-bottom:1px solid rgba(26,74,46,.08);
+      transition:padding-left .2s;
+    }
+    .pub-item:first-child { border-top:1px solid rgba(26,74,46,.08); }
+    .pub-item:hover { padding-left:8px; }
+    .pub-year { font-family:'DM Serif Display',serif; font-size:1rem; color:var(--ku-green-mid); padding-top:3px; }
+    .pub-title { font-size:.92rem; line-height:1.6; color:var(--ku-green); margin-bottom:6px; }
+    .pub-meta { font-size:.77rem; color:var(--gray); }
+    .pub-badge {
+      font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+      padding:4px 10px; border-radius:2px; margin-top:3px; white-space:nowrap;
+    }
+    .pub-badge.ssci { background:rgba(26,74,46,.08); color:var(--ku-green); border:1px solid rgba(26,74,46,.2); }
+    .pub-badge.kci  { background:rgba(212,98,42,.08); color:var(--ku-orange); border:1px solid rgba(212,98,42,.25); }
+
+    /* FOOTER */
+    footer {
+      background:var(--ku-green); color:rgba(255,255,255,.45);
+      padding:32px 64px; display:flex;
+      justify-content:space-between; align-items:center;
+      font-size:.75rem; letter-spacing:.04em;
+    }
+    footer a { color:rgba(255,255,255,.7); text-decoration:none; }
+    footer a:hover { color:#fff; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @media (max-width:900px) {
+      nav { padding:0 20px; }
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; padding:110px 24px 56px; min-height:auto; gap:40px; }
+      .section { padding:56px 24px; }
+      .research-grid { grid-template-columns:1fr; gap:14px; }
+      .pub-item { grid-template-columns:56px 1fr; }
+      .pub-badge { display:none; }
+      footer { flex-direction:column; gap:10px; text-align:center; padding:24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    RES Lab <span class="nav-logo-badge">Konkuk</span>
+  </a>
+  <ul class="nav-links">
+    <li class="nav-item has-dropdown">
+      <a href="#">Members</a>
+      <div class="dropdown">
+        <a href="members/professor.html"><span class="dd-icon">👤</span>Professor</a>
+        <a href="members/students.html"><span class="dd-icon">🎓</span>Current Students</a>
+        <a href="members/alumni.html"><span class="dd-icon">🏛️</span>Alumni</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="#research">Research</a></li>
+    <li class="nav-item"><a href="#publications">Publications</a></li>
+    <li class="nav-item"><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Konkuk University · Department of Real Estate</p>
+    <h1>Real Estate<br><em>Science</em><br>Laboratory</h1>
+    <p class="hero-sub">
+      Advancing the understanding of housing markets, urban policy, and behavioral economics through rigorous empirical research.
+      <span class="kr">부동산 시장과 도시 정책을 과학적으로 탐구합니다.</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#research" class="btn-primary">Our Research</a>
+      <a href="#contact" class="btn-secondary">Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat-card accent"><span class="stat-num">2025</span><span class="stat-label">Founded</span></div>
+      <div class="stat-card"><span class="stat-num">3</span><span class="stat-label">Research Areas</span></div>
+    </div>
+    <div class="stat-card"><span class="stat-num">SNU</span><span class="stat-label">Ph.D. · Urban Planning · 서울대학교</span></div>
+    <div class="stat-card"><span class="stat-num">KCI · SSCI</span><span class="stat-label">Published Journals</span></div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section alt" id="research">
+  <div class="section-header"><h2>Research Focus <span>연구 분야</span></h2></div>
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="research-icon">🏘️</div>
+      <h3>Real Estate Market Behavior</h3>
+      <p class="kr-sub">부동산시장 참여행태</p>
+      <p>Investigating how psychological and behavioral factors drive housing market participation and decision-making among buyers, sellers, and investors.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">📜</div>
+      <h3>Housing Policy & Economics</h3>
+      <p class="kr-sub">부동산 정책 · 경제</p>
+      <p>Empirical evaluation of public housing programs, rental regulations, and urban development policies and their spillover effects on communities.</p>
+    </div>
+    <div class="research-card">
+      <div class="research-icon">🧠</div>
+      <h3>Behavioral Economics</h3>
+      <p class="kr-sub">부동산 심리 · 행동경제학</p>
+      <p>Applying behavioral economic frameworks to understand sentiment effects, cognitive biases, and irrational decision patterns in real estate markets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="section" id="publications">
+  <div class="section-header"><h2>Publications <span>논문</span></h2></div>
+  <div class="pub-list">
+    <div class="pub-item">
+      <span class="pub-year">2024</span>
+      <div>
+        <div class="pub-title">초등학교 통학구역을 고려한 공공임대주택의 주변 주택가격 영향 분석</div>
+        <div class="pub-meta">도시부동산연구 (KCI) · Vol. 15(3), pp. 131–151 · 공동저자</div>
+      </div>
+      <span class="pub-badge kci">KCI</span>
+    </div>
+    <div class="pub-item">
+      <span class="pub-year">2024</span>
+      <div>
+        <div class="pub-title">공공임대주택 준공 전후 인접 건조환경의 변화에 대한 탐색적 분석 연구</div>
+        <div class="pub-meta">부동산정책연구 (KCI) · Vol. 25(2), pp. 30–48 · 제1저자</div>
+      </div>
+      <span class="pub-badge kci">KCI</span>
+    </div>
+    <div class="pub-item">
+      <span class="pub-year">2023</span>
+      <div>
+        <div class="pub-title">실물옵션이론을 이용한 다계층 MBS의 감정평가</div>
+        <div class="pub-meta">부동산정책연구 (KCI) · Vol. 24(1), pp. 86–107 · 공동저자</div>
+      </div>
+      <span class="pub-badge kci">KCI</span>
+    </div>
+    <div class="pub-item">
+      <span class="pub-year">2023</span>
+      <div>
+        <div class="pub-title">Racial Disparities in Unemployment Benefits among U.S. Mortgage Borrowers during COVID-19</div>
+        <div class="pub-meta">Journal of Housing and the Built Environment (SSCI) · Vol. 38, pp. 1619–1649</div>
+      </div>
+      <span class="pub-badge ssci">SSCI</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section alt" id="contact">
+  <div class="section-header"><h2>Contact <span>오시는 길</span></h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;">
+    <div>
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400;margin-bottom:28px;line-height:1.4;">
+        Real Estate Science Laboratory<br>
+        <span style="font-family:'Noto Sans KR';font-size:.88rem;color:var(--gray);">건국대학교 부동산과학연구실</span>
+      </h3>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:16px;font-size:.88rem;color:var(--gray);">
+          <span style="width:56px;flex-shrink:0;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;">주소</span>
+          <span>해봉부동산학관 705호<br>건국대학교, 능동로 120<br>광진구, 서울특별시 05029</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:.88rem;color:var(--gray);">
+          <span style="width:56px;flex-shrink:0;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;">Tel</span>
+          <span>02-450-3587</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:.88rem;color:var(--gray);">
+          <span style="width:56px;flex-shrink:0;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;">Email</span>
+          <span>donghapark@konkuk.ac.kr</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:.88rem;color:var(--gray);">
+          <span style="width:56px;flex-shrink:0;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ku-green-mid);padding-top:2px;">Hours</span>
+          <span>월–금 · 09:00–18:00</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:3px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gray);font-size:.85rem;">
+      <span style="font-size:2rem;">📍</span>
+      <span>해봉부동산학관 705호</span>
+      <span style="font-size:.78rem;opacity:.6;">건국대학교, 광진구</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Real Estate Science Laboratory · Konkuk University</span>
+  <span>Department of Real Estate Studies · <a href="mailto:donghapark@konkuk.ac.kr">donghapark@konkuk.ac.kr</a></span>
+</footer>
+
+</body>
+</html>
